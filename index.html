@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineScope | Movie Discovery</title>
+
+  <!-- Fonts from the Figma design -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Our styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== TOP NAVIGATION ========== -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo" data-view="home">CineScope</a>
+
+      <nav class="nav-links">
+        <a href="#" class="nav-link" data-view="home" data-nav="home">Home</a>
+        <a href="#discover" class="nav-link" data-view="home">Discover</a>
+        <a href="#genres" class="nav-link" data-view="home">Genres</a>
+        <a href="#" class="nav-link" data-view="watchlist" data-nav="watchlist">My Watchlist</a>
+      </nav>
+
+      <button class="icon-btn" id="search-toggle" aria-label="Search movies">🔍</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== HOME VIEW ========== -->
+    <section id="home-view">
+
+      <!-- Hero banner (featured movie) -->
+      <div class="hero">
+        <div class="hero-content">
+          <span class="badge">⭐ 8.9 / 10 &nbsp;•&nbsp; FEATURED PREMIERE</span>
+          <h1>Dune: Part Two</h1>
+          <p>Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family, facing a choice between the love of his life and the fate of the universe.</p>
+          <div class="hero-buttons">
+            <button class="btn primary" id="explore-btn">Explore Movies →</button>
+            <button class="btn outline" id="hero-watchlist-btn">🔖 Watchlist</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search and genre filters -->
+      <div class="container" id="discover">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Search movies by title...">
+        </div>
+
+        <div class="genre-chips" id="genres"></div>
+      </div>
+
+      <!-- Search / genre results (only shown when filtering) -->
+      <section class="container hidden" id="results-section">
+        <div class="section-header">
+          <h2 id="results-title">Results</h2>
+        </div>
+        <div class="grid" id="results-grid"></div>
+        <p class="empty-msg hidden" id="results-empty">No movies match your search.</p>
+      </section>
+
+      <!-- Trending movies -->
+      <section class="container" id="trending-section">
+        <div class="section-header">
+          <h2>Trending Movies</h2>
+          <p>Curated cinema making waves this week</p>
+        </div>
+        <div class="grid" id="trending-grid"></div>
+      </section>
+
+      <!-- Popular movies -->
+      <section class="container" id="popular-section">
+        <div class="section-header">
+          <h2>Popular Movies</h2>
+          <p>All-time audience favorites in crisp 4K</p>
+        </div>
+        <div class="grid" id="popular-grid"></div>
+      </section>
+
+    </section>
+
+    <!-- ========== MOVIE DETAILS VIEW ========== -->
+    <section id="details-view" class="container hidden">
+      <button class="back-btn" id="back-btn">← Back to movies</button>
+
+      <div id="details-content"></div>
+
+      <h2 class="similar-title">Similar Movies</h2>
+      <div class="grid" id="similar-grid"></div>
+    </section>
+
+    <!-- ========== WATCHLIST VIEW ========== -->
+    <section id="watchlist-view" class="container hidden">
+      <div class="section-header">
+        <h2>My Watchlist</h2>
+        <p>Movies you want to watch later</p>
+      </div>
+      <div class="grid" id="watchlist-grid"></div>
+      <p class="empty-msg hidden" id="watchlist-empty">Your watchlist is empty. Click 🔖 on any movie to add it.</p>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="logo">CineScope</span>
+      <div class="footer-links">
+        <a href="#">About us</a>
+        <a href="#">Contact</a>
+      </div>
+      <span>© 2024 CineScope. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- Our JavaScript (loaded last so the page exists first) -->
+  <script src="script.js"></script>
+</body>
+</html>
